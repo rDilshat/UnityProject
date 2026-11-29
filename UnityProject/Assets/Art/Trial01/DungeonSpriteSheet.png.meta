@@ -1,0 +1,595 @@
+fileFormatVersion: 2
+guid: 75ef386e22eded44cb9413ee75135d77
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8492056748885006586
+    second: DungeonSpriteSheet_0
+  - first:
+      213: 8180342046232310110
+    second: DungeonSpriteSheet_1
+  - first:
+      213: -8599949089769566991
+    second: DungeonSpriteSheet_2
+  - first:
+      213: -131624637620274772
+    second: DungeonSpriteSheet_3
+  - first:
+      213: 7803439013360060196
+    second: DungeonSpriteSheet_4
+  - first:
+      213: -8691366748082266114
+    second: DungeonSpriteSheet_5
+  - first:
+      213: 4220400364794944921
+    second: DungeonSpriteSheet_6
+  - first:
+      213: 9065221295414440605
+    second: DungeonSpriteSheet_7
+  - first:
+      213: 2037526860970809084
+    second: DungeonSpriteSheet_8
+  - first:
+      213: -1286295023421394015
+    second: DungeonSpriteSheet_9
+  - first:
+      213: -2162207450143876191
+    second: DungeonSpriteSheet_10
+  - first:
+      213: -8658591351897028604
+    second: DungeonSpriteSheet_11
+  - first:
+      213: -1026511962120274804
+    second: DungeonSpriteSheet_12
+  - first:
+      213: 7907469476822910904
+    second: DungeonSpriteSheet_13
+  - first:
+      213: -1205518931382427700
+    second: DungeonSpriteSheet_14
+  - first:
+      213: -5035293645057036491
+    second: DungeonSpriteSheet_15
+  - first:
+      213: 7246251448153817047
+    second: DungeonSpriteSheet_16
+  - first:
+      213: -7901996192990161437
+    second: DungeonSpriteSheet_17
+  - first:
+      213: 226705562977183517
+    second: DungeonSpriteSheet_18
+  - first:
+      213: -2701689266032616461
+    second: DungeonSpriteSheet_19
+  - first:
+      213: -8842399025938946318
+    second: DungeonSpriteSheet_20
+  - first:
+      213: -3738330396883541412
+    second: DungeonSpriteSheet_21
+  - first:
+      213: 8259614221694574753
+    second: DungeonSpriteSheet_22
+  - first:
+      213: -3661080759299519691
+    second: DungeonSpriteSheet_23
+  - first:
+      213: 6985049292008693942
+    second: DungeonSpriteSheet_24
+  - first:
+      213: 5859264071820047297
+    second: DungeonSpriteSheet_25
+  - first:
+      213: 9198748963555274295
+    second: DungeonSpriteSheet_26
+  - first:
+      213: -4167528625934793300
+    second: DungeonSpriteSheet_27
+  - first:
+      213: 7137156569290910281
+    second: DungeonSpriteSheet_28
+  - first:
+      213: 1915797035047285033
+    second: DungeonSpriteSheet_29
+  - first:
+      213: 7625674889215000561
+    second: DungeonSpriteSheet_30
+  - first:
+      213: 9063538815461187498
+    second: DungeonSpriteSheet_31
+  - first:
+      213: 561799068950698090
+    second: DungeonSpriteSheet_32
+  - first:
+      213: 7729858171939059684
+    second: DungeonSpriteSheet_33
+  - first:
+      213: -4825032043441183362
+    second: DungeonSpriteSheet_34
+  - first:
+      213: -7332930976623655540
+    second: DungeonSpriteSheet_35
+  - first:
+      213: 1395227113736904894
+    second: DungeonSpriteSheet_36
+  - first:
+      213: 6225914459741603735
+    second: DungeonSpriteSheet_37
+  - first:
+      213: 5330549162021047068
+    second: DungeonSpriteSheet_38
+  - first:
+      213: 1248536086811172679
+    second: DungeonSpriteSheet_39
+  - first:
+      213: -1670205900698282011
+    second: DungeonSpriteSheet_40
+  - first:
+      213: -1669578494920329218
+    second: DungeonSpriteSheet_41
+  - first:
+      213: 6557098988294249791
+    second: DungeonSpriteSheet_42
+  - first:
+      213: 2441990854377646263
+    second: DungeonSpriteSheet_43
+  - first:
+      213: 8942646767760806333
+    second: DungeonSpriteSheet_44
+  - first:
+      213: 3131087839340545605
+    second: DungeonSpriteSheet_45
+  - first:
+      213: -6358314397396566817
+    second: DungeonSpriteSheet_46
+  - first:
+      213: -6371109088555059453
+    second: DungeonSpriteSheet_47
+  - first:
+      213: -2805795173678460860
+    second: DungeonSpriteSheet_48
+  - first:
+      213: -7737529395326823027
+    second: DungeonSpriteSheet_49
+  - first:
+      213: 7996104156848349003
+    second: DungeonSpriteSheet_50
+  - first:
+      213: -3022727897771224502
+    second: DungeonSpriteSheet_51
+  - first:
+      213: 8461228007398206446
+    second: DungeonSpriteSheet_52
+  - first:
+      213: 917223258428759918
+    second: DungeonSpriteSheet_53
+  - first:
+      213: -5203213360363856334
+    second: DungeonSpriteSheet_54
+  - first:
+      213: -1985535700110285703
+    second: DungeonSpriteSheet_55
+  - first:
+      213: -7459141365260619943
+    second: DungeonSpriteSheet_56
+  - first:
+      213: 4747330075202365353
+    second: DungeonSpriteSheet_57
+  - first:
+      213: 582781557737059393
+    second: DungeonSpriteSheet_58
+  - first:
+      213: -3916288173228591011
+    second: DungeonSpriteSheet_59
+  - first:
+      213: 5537819822252108514
+    second: DungeonSpriteSheet_60
+  - first:
+      213: 6927867844643127473
+    second: DungeonSpriteSheet_61
+  - first:
+      213: -6147199516029375232
+    second: DungeonSpriteSheet_62
+  - first:
+      213: 4125775245442689028
+    second: DungeonSpriteSheet_63
+  - first:
+      213: 454866288044671782
+    second: DungeonSpriteSheet_64
+  - first:
+      213: -1520828412588983277
+    second: DungeonSpriteSheet_65
+  - first:
+      213: -6310411813678355441
+    second: DungeonSpriteSheet_66
+  - first:
+      213: -8576789388004082226
+    second: DungeonSpriteSheet_67
+  - first:
+      213: 1636378202523217190
+    second: DungeonSpriteSheet_68
+  - first:
+      213: 8269051645965398271
+    second: DungeonSpriteSheet_69
+  - first:
+      213: 3436255048543611333
+    second: DungeonSpriteSheet_70
+  - first:
+      213: 5702666913201277922
+    second: DungeonSpriteSheet_71
+  - first:
+      213: 2976179272723692021
+    second: DungeonSpriteSheet_72
+  - first:
+      213: 7300180458053474716
+    second: DungeonSpriteSheet_73
+  - first:
+      213: 5285571606266100955
+    second: DungeonSpriteSheet_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 220
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MovingStone
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 481
+        width: 213
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b45cb99c4ef30dd48983fb274cc839a6
+      internalID: -1744124073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlateInactive
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 474
+        width: 213
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4095c8f2e40b414b8c73b9b534e6324
+      internalID: -2047198792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlateActive
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 474
+        width: 216
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d227b665ec0a47846aa21de878674ff2
+      internalID: 1935130262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateClosed
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 458
+        width: 385
+        height: 357
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38c51aca4d6091e4098cb7764e62f128
+      internalID: -268426987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GateOpen
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 458
+        width: 385
+        height: 357
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7afa82740d748846a689516e5cd9ae4
+      internalID: 1432616551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloorStone
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 101
+        width: 212
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6694d8ce2e4a4a145aaecbddce8d361b
+      internalID: -362295986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloorBlocks
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 101
+        width: 212
+        height: 217
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4585e325b28a0bf4285bd73fd6236fa1
+      internalID: 91793350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wall
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 97
+        width: 272
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c12cb26c69aec449a28d92267a65213
+      internalID: 1102804808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallBanner
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 97
+        width: 276
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae94e2a09211dfc4ea5e11630ee13f3b
+      internalID: 1066909975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallNiche
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 97
+        width: 268
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a25988ba2bfc3f9449554e58ef8fdc27
+      internalID: 1414669972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallCorner
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 97
+        width: 209
+        height: 274
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5904cf90b59858547a4a9f89357c162a
+      internalID: 1436648576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c21b432ce69a5b54f977dd9afc5b6922
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FloorBlocks: 91793350
+      FloorStone: -362295986
+      GateClosed: -268426987
+      GateOpen: 1432616551
+      MovingStone: -1744124073
+      PlateActive: 1935130262
+      PlateInactive: -2047198792
+      Wall: 1102804808
+      WallBanner: 1066909975
+      WallCorner: 1436648576
+      WallNiche: 1414669972
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
