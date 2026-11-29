@@ -1846,7 +1846,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 851753466}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1819350280}
+        m_TargetAssemblyTypeName: CharacterSelection, Assembly-CSharp
+        m_MethodName: Continue
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &851753466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3406,6 +3418,7 @@ MonoBehaviour:
   mainMenu: {fileID: 24941324}
   selectionPanel: {fileID: 950813632}
   newGameButton: {fileID: 79291911}
+  continueButton: {fileID: 851753465}
   maleButton: {fileID: 1109289679}
   selectionStatus: {fileID: 9785322}
   firstLevelScene: Level01
