@@ -244,5 +244,8 @@ MonoBehaviour:
   effects: {fileID: 5546319908826242600}
   menuMusic: {fileID: 8300000, guid: 5de10f1c125ec274d93f51dd19328d19, type: 3}
   trialMusic: {fileID: 8300000, guid: 87d7eb4bd36304c46b69c6ac9f94701f, type: 3}
+  endingMusic: {fileID: 8300000, guid: 7f80440c19154969a9a6e1e21fa105f9, type: 3}
   menuClick: {fileID: 8300000, guid: 3c7aaa940ef2cc943814db1f87af8852, type: 3}
   platePress: {fileID: 8300000, guid: 2d819d4f702a5644cb56ac57f806f82c, type: 3}
+  maleDeath: {fileID: 8300000, guid: c7d06e772ead4aa68c3b890a69de8a64, type: 3}
+  femaleDeath: {fileID: 8300000, guid: 1abd437dcc104d1a8786f953b855cb38, type: 3}

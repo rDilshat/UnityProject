@@ -9,11 +9,18 @@ public sealed class GameAudio : MonoBehaviour
     [SerializeField] private AudioSource effects;
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip trialMusic;
+    [SerializeField] private AudioClip endingMusic;
     [SerializeField] private AudioClip menuClick;
     [SerializeField] private AudioClip platePress;
+    [SerializeField] private AudioClip maleDeath;
+    [SerializeField] private AudioClip femaleDeath;
 
     private static GameAudio instance;
     private bool initialized;
+    private bool isMenu;
+    private bool endingMusicRequested;
+    private float musicVolume;
+    private float effectsVolume;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -35,6 +42,8 @@ public sealed class GameAudio : MonoBehaviour
         }
 
         instance = this;
+        musicVolume = music.volume;
+        effectsVolume = effects.volume;
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
@@ -60,14 +69,43 @@ public sealed class GameAudio : MonoBehaviour
             instance.effects.PlayOneShot(instance.platePress);
     }
 
-    private static void PlayMenuClick()
+    public static void PlayDeath(bool female)
     {
-        if (instance != null)
+        if (instance == null)
+            return;
+
+        AudioClip clip = female ? instance.femaleDeath : instance.maleDeath;
+        if (clip != null)
+            instance.effects.PlayOneShot(clip);
+    }
+
+    internal static void PlayMenuClick()
+    {
+        if (instance != null && instance.menuClick != null)
             instance.effects.PlayOneShot(instance.menuClick, .75f);
+    }
+
+    internal static void PlayEndingMusic()
+    {
+        if (instance == null || instance.endingMusic == null)
+            return;
+
+        instance.endingMusicRequested = true;
+        if (instance.initialized)
+            instance.SetMusic(instance.endingMusic, loop: false);
+    }
+
+    internal static void RefreshVolumes() => instance?.ApplyVolumes();
+
+    private void ApplyVolumes()
+    {
+        music.volume = musicVolume * (isMenu ? GameSettings.MenuMusicVolume : 1f);
+        effects.volume = effectsVolume * GameSettings.SoundEffectsVolume;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        endingMusicRequested = false;
         if (initialized)
             ApplySceneAudio(scene);
     }
@@ -75,18 +113,14 @@ public sealed class GameAudio : MonoBehaviour
     private void ApplySceneAudio(Scene scene)
     {
         AudioClip desiredMusic = null;
-        if (scene.name == "Rakhmatulin")
+        isMenu = scene.name == "Rakhmatulin";
+        if (isMenu)
             desiredMusic = menuMusic;
         else if (scene.name.StartsWith("Level", StringComparison.Ordinal))
             desiredMusic = trialMusic;
 
-        if (music.clip != desiredMusic)
-        {
-            music.Stop();
-            music.clip = desiredMusic;
-            if (desiredMusic != null)
-                music.Play();
-        }
+        ApplyVolumes();
+        SetMusic(endingMusicRequested ? endingMusic : desiredMusic, loop: !endingMusicRequested);
 
         if (desiredMusic == null)
             return;
@@ -96,5 +130,17 @@ public sealed class GameAudio : MonoBehaviour
             foreach (Button button in root.GetComponentsInChildren<Button>(true))
                 button.onClick.AddListener(PlayMenuClick);
         }
+    }
+
+    private void SetMusic(AudioClip clip, bool loop)
+    {
+        music.loop = loop;
+        if (music.clip == clip)
+            return;
+
+        music.Stop();
+        music.clip = clip;
+        if (clip != null)
+            music.Play();
     }
 }
