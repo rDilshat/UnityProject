@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c1d2b7e2410435fa11facd72f1fd8a5, type: 3}
+  m_Name: TrialEndingStory
+  m_EditorClassIdentifier: Assembly-CSharp::TrialEndingStory
+  maleEnding:
+  - artwork: {fileID: 21300000, guid: 2e533ee86cfd4a14bc42f4f2360f85c1, type: 3}
+    caption:
+  - artwork: {fileID: 21300000, guid: 3d620337ac654c3db00e58621d86b75c, type: 3}
+    caption:
+  - artwork: {fileID: 21300000, guid: a759f6e331fe4edba737055a1878055f, type: 3}
+    caption:
+  - artwork: {fileID: 21300000, guid: 34e435c2e6fb422f936485346d3ca208, type: 3}
+    caption:
+  - artwork: {fileID: 21300000, guid: 256f975ce7a34212bab8aad20f5096e6, type: 3}
+    caption:
+    motion: 1
+  femaleEnding:
+  - artwork: {fileID: 6038204132910203001, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
+    caption:
+  - artwork: {fileID: 6038204132910203002, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
+    caption:
+  - artwork: {fileID: 6038204132910203003, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
+    caption:
+  - artwork: {fileID: 6038204132910203004, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
+    caption:
+  - artwork: {fileID: 6038204132910203005, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
+    caption:
+    motion: 1
+  credits: "<size=150%>Credits</size>\n\nThe Five Trials\n\nThanks for playing!"

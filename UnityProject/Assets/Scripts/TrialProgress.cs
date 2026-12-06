@@ -14,6 +14,8 @@ internal sealed class TrialProgress
         public Vector2Int player;
         public Vector2Int[] stones;
         public bool completed;
+        public bool alternateSpikes;
+        public bool detourOpen;
     }
 
     public string hero;

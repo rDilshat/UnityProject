@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 224000}
+  - component: {fileID: 114000}
+  m_Layer: 5
+  m_Name: GameMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &224000
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &114000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40abf24e7d9e4c4a9b582c9ce2a2fef1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameMenu
+  ivoryButton: {fileID: 21300000, guid: b5ba6dea1da0a7a4086b9fd0077f85c5, type: 3}
+  burgundyButton: {fileID: 21300000, guid: 0f36df8f6bb6faf46b9745fd2220e2dc, type: 3}
+  menuDivider: {fileID: 21300000, guid: ffc7e501936e7754786c86a9eb5100b2, type: 3}
+  gothicCard: {fileID: 21300000, guid: 65bc568c8984fdf4ba76a4c78da567f5, type: 3}
+  malePortrait: {fileID: 21300000, guid: 7d120cd09a5ee5a44b0104f75bb03bbf, type: 3}
+  femalePortrait: {fileID: 21300000, guid: 0c9e02f89fdc1e24d8567cc42a7666f7, type: 3}
+  font: {fileID: 11400000, guid: ea6a16c3f94d1914b91be31d85cf6c52, type: 2}
+  titleFont: {fileID: 11400000, guid: c3710dcd066f74e4dbead306132959e9, type: 2}

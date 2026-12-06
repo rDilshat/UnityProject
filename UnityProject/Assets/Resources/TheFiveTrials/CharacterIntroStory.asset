@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a565fd2d998f4c2fa6aaf9d383a13e84, type: 3}
+  m_Name: CharacterIntroStory
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterIntroStory
+  femaleIntro:
+  - artwork: {fileID: 21300000, guid: 413597a4342043a58421cf6f8abdf72f, type: 3}
+    caption: The gate is locked.
+  - artwork: {fileID: 21300000, guid: 327600e47cc84760beaaeafda0b18f80, type: 3}
+    caption: Wait... that stone.
+  - artwork: {fileID: 21300000, guid: 10a57073e2a64c23b84ad90483f575f2, type: 3}
+    caption: Time to see if this works.
+  maleIntro:
+  - artwork: {fileID: 21300000, guid: 7b916e7e754b4bb881ed5cdb7023491d, type: 3}
+    caption: The gate is locked.
+  - artwork: {fileID: 21300000, guid: a04e194483c24965bd1cd5b4611cf298, type: 3}
+    caption: Wait... that stone.
+  - artwork: {fileID: 21300000, guid: 4286c20e5fa9461788e798e5993f5610, type: 3}
+    caption: Time to see if this works.
