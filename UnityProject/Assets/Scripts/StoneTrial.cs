@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -369,7 +370,7 @@ public sealed class StoneTrial : MonoBehaviour
             detourOpen = true;
             GameAudio.PlayPlatePress();
         }
-        UpdateRoomState(playPlateSound: stone != null);
+        UpdateRoomState(playSounds: stone != null);
         AdvanceSpikes();
     }
 
@@ -516,11 +517,8 @@ public sealed class StoneTrial : MonoBehaviour
                 GameAudio.PlayEndingMusic();
                 CharacterIntro ending = null;
                 ending = CharacterIntro.Show(completionPanel.transform.parent, story.FramesFor(IsFemaleHero),
-                    replayButton.GetComponentInChildren<TMP_Text>(true).font, replayButton.image.sprite, () =>
-                    {
-                        Destroy(ending.gameObject);
-                        ShowCompletionPanel();
-                    }, panelName: "EndingPanel", finishLabel: "Finish");
+                    replayButton.GetComponentInChildren<TMP_Text>(true).font, replayButton.image.sprite,
+                    () => ShowCompletionPanel(ending.gameObject), panelName: "EndingPanel", finalFrameHold: 2f);
                 return;
             }
 
@@ -530,13 +528,41 @@ public sealed class StoneTrial : MonoBehaviour
         ShowCompletionPanel();
     }
 
-    private void ShowCompletionPanel()
+    private void ShowCompletionPanel(GameObject previousPanel = null)
     {
         bool nextAvailable = nextTrialButton != null && CanStartNextTrial();
         if (nextTrialButton != null)
             nextTrialButton.gameObject.SetActive(nextAvailable);
-        completionPanel.SetActive(true);
         Button firstButton = nextAvailable ? nextTrialButton : replayButton;
+        if (IsFinalTrial)
+        {
+            StartCoroutine(RevealResults(firstButton, previousPanel));
+            return;
+        }
+
+        completionPanel.SetActive(true);
+        EventSystem.current?.SetSelectedGameObject(firstButton.gameObject);
+    }
+
+    private IEnumerator RevealResults(Button firstButton, GameObject previousPanel)
+    {
+        const float duration = .45f;
+        CanvasGroup panel = completionPanel.GetComponent<CanvasGroup>();
+        panel.alpha = 0f;
+        panel.interactable = false;
+        completionPanel.transform.SetAsLastSibling();
+        completionPanel.SetActive(true);
+
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            panel.alpha = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            yield return null;
+        }
+
+        panel.alpha = 1f;
+        panel.interactable = true;
+        if (previousPanel != null)
+            Destroy(previousPanel);
         EventSystem.current?.SetSelectedGameObject(firstButton.gameObject);
     }
 
@@ -583,7 +609,7 @@ public sealed class StoneTrial : MonoBehaviour
 
     private static Vector3 At(Vector2Int cell) => new Vector3(cell.x, cell.y, 0);
 
-    private void UpdateRoomState(bool playPlateSound = false)
+    private void UpdateRoomState(bool playSounds = false)
     {
         int pressed = 0;
         bool newlyPressed = false;
@@ -596,11 +622,15 @@ public sealed class StoneTrial : MonoBehaviour
                 pressed++;
         }
 
-        if (playPlateSound && newlyPressed)
+        if (playSounds && newlyPressed)
             GameAudio.PlayPlatePress();
 
+        bool gateWasOpen = gateIsOpen;
         gateIsOpen = plates.Length > 0 && pressed == plates.Length;
         gate.sprite = gateIsOpen ? openGate : closedGate;
+        if (playSounds && gateIsOpen && !gateWasOpen)
+            GameAudio.PlayExitGateOpen();
+
         if (HasDetour)
         {
             bool suppressed = SpikesSuppressed;
@@ -608,7 +638,7 @@ public sealed class StoneTrial : MonoBehaviour
             if (GateRequiresWeight)
                 detourOpen = FindStone(detour.switchPlate.cell) != null;
 
-            if (playPlateSound && ((!wasOpen && detourOpen) ||
+            if (playSounds && ((!wasOpen && detourOpen) ||
                 (suppressed && detour.spikeControl.renderer.sprite != activePlate)))
                 GameAudio.PlayPlatePress();
 

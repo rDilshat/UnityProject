@@ -21,9 +21,6 @@ MonoBehaviour:
     caption:
   - artwork: {fileID: 21300000, guid: 34e435c2e6fb422f936485346d3ca208, type: 3}
     caption:
-  - artwork: {fileID: 21300000, guid: 256f975ce7a34212bab8aad20f5096e6, type: 3}
-    caption:
-    motion: 1
   femaleEnding:
   - artwork: {fileID: 6038204132910203001, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
     caption:
@@ -33,7 +30,3 @@ MonoBehaviour:
     caption:
   - artwork: {fileID: 6038204132910203004, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
     caption:
-  - artwork: {fileID: 6038204132910203005, guid: 7b6e382e025249dda32c1e9879f9bb7b, type: 3}
-    caption:
-    motion: 1
-  credits: "<size=150%>Credits</size>\n\nThe Five Trials\n\nThanks for playing!"

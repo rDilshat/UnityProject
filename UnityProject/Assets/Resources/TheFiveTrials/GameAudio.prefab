@@ -247,5 +247,6 @@ MonoBehaviour:
   endingMusic: {fileID: 8300000, guid: 7f80440c19154969a9a6e1e21fa105f9, type: 3}
   menuClick: {fileID: 8300000, guid: 3c7aaa940ef2cc943814db1f87af8852, type: 3}
   platePress: {fileID: 8300000, guid: 2d819d4f702a5644cb56ac57f806f82c, type: 3}
+  openDoor: {fileID: 8300000, guid: f84cb3f14e71414ba0a9d721014ccc5a, type: 3}
   maleDeath: {fileID: 8300000, guid: c7d06e772ead4aa68c3b890a69de8a64, type: 3}
   femaleDeath: {fileID: 8300000, guid: 1abd437dcc104d1a8786f953b855cb38, type: 3}

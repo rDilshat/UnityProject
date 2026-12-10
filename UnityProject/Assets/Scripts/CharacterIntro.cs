@@ -7,19 +7,11 @@ using UnityEngine.UI;
 
 internal sealed class CharacterIntro : MonoBehaviour
 {
-    internal enum FrameMotion
-    {
-        None,
-        FinalArtwork,
-        Credits
-    }
-
     [Serializable]
     internal struct Frame
     {
         public Sprite artwork;
         [TextArea] public string caption;
-        public FrameMotion motion;
     }
 
     private const float FadeDuration = 0.35f;
@@ -27,7 +19,7 @@ internal sealed class CharacterIntro : MonoBehaviour
 
     private Frame[] frames;
     private Action onFinished;
-    private string finishLabel;
+    private float finalFrameHold;
     private int frameIndex;
     private CanvasGroup content;
     private Image artwork;
@@ -36,13 +28,13 @@ internal sealed class CharacterIntro : MonoBehaviour
     private TextMeshProUGUI nextLabel;
 
     internal static CharacterIntro Show(Transform canvas, Frame[] frames, TMP_FontAsset font, Sprite buttonSprite,
-        Action onFinished, string panelName = "IntroPanel", string finishLabel = "Begin Trial")
+        Action onFinished, string panelName = "IntroPanel", float finalFrameHold = 0f)
     {
         RectTransform panel = AddRect(canvas, panelName, Vector2.zero, Vector2.one);
         var intro = panel.gameObject.AddComponent<CharacterIntro>();
         intro.frames = frames;
         intro.onFinished = onFinished;
-        intro.finishLabel = finishLabel;
+        intro.finalFrameHold = finalFrameHold;
         intro.Build(font, buttonSprite);
         intro.ShowFrame();
         intro.StartCoroutine(intro.FadeIn());
@@ -85,14 +77,13 @@ internal sealed class CharacterIntro : MonoBehaviour
     private void ShowFrame()
     {
         Frame frame = frames[frameIndex];
-        bool hasArtwork = frame.artwork != null;
         bool hasCaption = !string.IsNullOrEmpty(frame.caption);
-        artwork.enabled = hasArtwork;
         artwork.sprite = frame.artwork;
         artwork.rectTransform.anchorMin = new Vector2(.08f, hasCaption ? .25f : .12f);
-        caption.rectTransform.anchorMax = new Vector2(.88f, hasArtwork ? .24f : .9f);
         caption.text = frame.caption;
-        nextLabel.text = frameIndex == frames.Length - 1 ? finishLabel : "Next";
+        bool lastFrame = frameIndex == frames.Length - 1;
+        nextButton.gameObject.SetActive(!lastFrame || finalFrameHold <= 0f);
+        nextLabel.text = lastFrame ? "Begin Trial" : "Next";
     }
 
     private void Advance()
@@ -117,15 +108,12 @@ internal sealed class CharacterIntro : MonoBehaviour
         frameIndex++;
         ShowFrame();
 
-        FrameMotion motion = frames[frameIndex].motion;
-        float entranceDuration = motion == FrameMotion.None ? .25f : .75f;
-        yield return AnimateFrame(0f, 1f, entranceDuration, motion);
-        EnableNextButton();
+        yield return AnimateFrame(0f, 1f, .25f);
+        yield return WaitForAdvance();
     }
 
-    private IEnumerator AnimateFrame(float startAlpha, float endAlpha, float duration, FrameMotion motion = FrameMotion.None)
+    private IEnumerator AnimateFrame(float startAlpha, float endAlpha, float duration)
     {
-        RectTransform captionRect = caption.rectTransform;
         float elapsed = 0f;
         while (true)
         {
@@ -133,10 +121,6 @@ internal sealed class CharacterIntro : MonoBehaviour
             float alpha = Mathf.Lerp(startAlpha, endAlpha, progress);
             artwork.color = new Color(1f, 1f, 1f, alpha);
             caption.alpha = alpha;
-            if (motion == FrameMotion.FinalArtwork)
-                artwork.rectTransform.localScale = Vector3.one * Mathf.Lerp(.96f, 1f, progress);
-            if (motion == FrameMotion.Credits)
-                captionRect.anchoredPosition = Vector2.up * Mathf.Lerp(-42f, 0f, progress);
 
             if (elapsed >= duration)
                 break;
@@ -148,11 +132,18 @@ internal sealed class CharacterIntro : MonoBehaviour
     private IEnumerator FadeIn()
     {
         yield return FadeTo(1f);
-        EnableNextButton();
+        yield return WaitForAdvance();
     }
 
-    private void EnableNextButton()
+    private IEnumerator WaitForAdvance()
     {
+        if (!nextButton.gameObject.activeSelf)
+        {
+            yield return new WaitForSecondsRealtime(finalFrameHold);
+            yield return FadeOut();
+            yield break;
+        }
+
         nextButton.interactable = true;
         nextButton.Select();
     }

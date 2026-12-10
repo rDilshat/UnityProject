@@ -29,8 +29,10 @@ public sealed class GameMenu : MonoBehaviour
     private Button resumeButton;
     private Button settingsButton;
     private Slider menuMusic;
+    private Slider gameplayMusic;
     private Slider soundEffects;
     private TextMeshProUGUI menuMusicPercentage;
+    private TextMeshProUGUI gameplayMusicPercentage;
     private TextMeshProUGUI effectsPercentage;
     private Outline maleHighlight;
     private Outline femaleHighlight;
@@ -45,6 +47,7 @@ public sealed class GameMenu : MonoBehaviour
 
     internal bool IsOpen => gameObject.activeSelf;
     internal bool BlocksGameplay => IsOpen || closedFrame == Time.frameCount;
+    private Slider SettingsDefaultSlider => paused ? gameplayMusic : menuMusic;
     internal static bool BackPressed => Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
         Gamepad.current?.buttonEast.wasPressedThisFrame == true;
 
@@ -114,7 +117,7 @@ public sealed class GameMenu : MonoBehaviour
     {
         EventSystem events = EventSystem.current;
         if (events != null && events.currentSelectedGameObject == null)
-            events.SetSelectedGameObject(settingsPanel.gameObject.activeSelf ? menuMusic.gameObject : resumeButton.gameObject);
+            events.SetSelectedGameObject(settingsPanel.gameObject.activeSelf ? SettingsDefaultSlider.gameObject : resumeButton.gameObject);
     }
 
     private void PrepareSettings(string selectedSkin, Action<string> onSkinChanged)
@@ -122,8 +125,10 @@ public sealed class GameMenu : MonoBehaviour
         changeSkin = onSkinChanged;
         skin = selectedSkin;
         menuMusic.SetValueWithoutNotify(GameSettings.MenuMusicVolume);
+        gameplayMusic.SetValueWithoutNotify(GameSettings.GameplayMusicVolume);
         soundEffects.SetValueWithoutNotify(GameSettings.SoundEffectsVolume);
         SetPercentage(menuMusicPercentage, menuMusic.value);
+        SetPercentage(gameplayMusicPercentage, gameplayMusic.value);
         SetPercentage(effectsPercentage, soundEffects.value);
         UpdateSkinHighlight();
     }
@@ -144,7 +149,7 @@ public sealed class GameMenu : MonoBehaviour
     {
         pausePanel.gameObject.SetActive(false);
         settingsPanel.gameObject.SetActive(true);
-        EventSystem.current?.SetSelectedGameObject(menuMusic.gameObject);
+        EventSystem.current?.SetSelectedGameObject(SettingsDefaultSlider.gameObject);
     }
 
     private void ShowPauseButtons(Button selectedButton)
@@ -193,18 +198,20 @@ public sealed class GameMenu : MonoBehaviour
         Navigate(restart, up: settingsButton, down: mainMenu);
         Navigate(mainMenu, up: restart);
 
-        settingsPanel = Panel("Settings", new Vector2(680, 700));
-        PanelHeading(settingsPanel, "Settings", 277, 60, 278);
+        settingsPanel = Panel("Settings", new Vector2(680, 798));
+        PanelHeading(settingsPanel, "Settings", 326, 60, 278);
 
-        menuMusic = VolumeSlider("Menu Music", 175, GameSettings.SetMenuMusicVolume, out menuMusicPercentage);
-        soundEffects = VolumeSlider("Sound Effects", 77, GameSettings.SetSoundEffectsVolume, out effectsPercentage);
-        Label(settingsPanel, "Character Skin", new Vector2(0, -12), new Vector2(500, 42), 32, Ivory);
+        menuMusic = VolumeSlider("Menu Music", 224, GameSettings.SetMenuMusicVolume, out menuMusicPercentage);
+        gameplayMusic = VolumeSlider("Gameplay Music", 126, GameSettings.SetGameplayMusicVolume, out gameplayMusicPercentage);
+        soundEffects = VolumeSlider("Sound Effects", 28, GameSettings.SetSoundEffectsVolume, out effectsPercentage);
+        Label(settingsPanel, "Character Skin", new Vector2(0, -61), new Vector2(500, 42), 32, Ivory);
         Button male = SkinButton("Male", -110, malePortrait, "male", out maleHighlight);
         Button female = SkinButton("Female", 110, femalePortrait, "female", out femaleHighlight);
-        Button back = MenuButton(settingsPanel, "Back", new Vector2(0, -298), new Vector2(266, 60), Back);
+        Button back = MenuButton(settingsPanel, "Back", new Vector2(0, -347), new Vector2(266, 60), Back);
 
-        Navigate(menuMusic, down: soundEffects);
-        Navigate(soundEffects, up: menuMusic, down: male);
+        Navigate(menuMusic, down: gameplayMusic);
+        Navigate(gameplayMusic, up: menuMusic, down: soundEffects);
+        Navigate(soundEffects, up: gameplayMusic, down: male);
         Navigate(male, up: soundEffects, down: back, right: female);
         Navigate(female, up: soundEffects, down: back, left: male);
         Navigate(back, up: male);
@@ -260,7 +267,7 @@ public sealed class GameMenu : MonoBehaviour
 
     private Button SkinButton(string title, float x, Sprite sprite, string id, out Outline highlight)
     {
-        RectTransform rect = Item(settingsPanel, title, new Vector2(x, -151), new Vector2(174, 202));
+        RectTransform rect = Item(settingsPanel, title, new Vector2(x, -200), new Vector2(174, 202));
         Image background = Block(rect, Color.white);
         background.sprite = gothicCard;
         Button button = BindButton(background, () => SelectSkin(id));
