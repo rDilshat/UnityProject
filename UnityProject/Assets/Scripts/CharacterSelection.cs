@@ -66,6 +66,15 @@ public sealed class CharacterSelection : MonoBehaviour
             TryStartScene(progress.level);
     }
 
+    public void Exit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     public void SelectMale() => SelectCharacter("male", maleButton);
 
     public void SelectFemale() => SelectCharacter("female", femaleButton);
