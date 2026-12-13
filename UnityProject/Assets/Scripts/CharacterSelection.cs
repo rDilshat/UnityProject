@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -19,6 +20,7 @@ public sealed class CharacterSelection : MonoBehaviour
     private bool isLoading;
     private GameMenu gameMenu;
     private CharacterIntro intro;
+    private Button DefaultCharacterButton => GameSettings.Skin == "female" ? femaleButton : maleButton;
 
     private void Start()
     {
@@ -46,8 +48,7 @@ public sealed class CharacterSelection : MonoBehaviour
         selectionStatus.text = string.Empty;
         mainMenu.SetActive(false);
         selectionPanel.SetActive(true);
-        Button selected = GameSettings.Skin == "female" ? femaleButton : maleButton;
-        EventSystem.current?.SetSelectedGameObject(selected.gameObject);
+        EventSystem.current?.SetSelectedGameObject(DefaultCharacterButton.gameObject);
     }
 
     public void Close()
@@ -81,13 +82,32 @@ public sealed class CharacterSelection : MonoBehaviour
 
     private void Update()
     {
-        if (!GameMenu.BackPressed)
+        if (GameMenu.BackPressed)
+        {
+            if (gameMenu != null && gameMenu.IsOpen)
+                gameMenu.Back();
+            else if (selectionPanel.activeInHierarchy)
+                Close();
+            return;
+        }
+
+        if (isLoading || (gameMenu != null && gameMenu.BlocksGameplay) ||
+            Keyboard.current?.spaceKey.wasPressedThisFrame != true)
             return;
 
-        if (gameMenu != null && gameMenu.IsOpen)
-            gameMenu.Back();
-        else if (selectionPanel.activeInHierarchy)
-            Close();
+        if (mainMenu.activeInHierarchy)
+        {
+            GameMenu.SubmitFocusedButton(mainMenu.transform, newGameButton);
+            return;
+        }
+
+        if (!selectionPanel.activeInHierarchy)
+            return;
+
+        GameObject focused = EventSystem.current?.currentSelectedGameObject;
+        Button character = focused == null ? DefaultCharacterButton : focused.GetComponent<Button>();
+        if ((character == maleButton || character == femaleButton) && character.IsInteractable())
+            character.onClick.Invoke();
     }
 
     private void OpenSettings()

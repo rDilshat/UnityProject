@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: b38094ea9d4149dc9c9184b1e66eb5df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: womanMovement_00
+  - first:
+      213: 21300002
+    second: womanMovement_01
+  - first:
+      213: 21300004
+    second: womanMovement_02
+  - first:
+      213: 21300006
+    second: womanMovement_03
+  - first:
+      213: 21300008
+    second: womanMovement_04
+  - first:
+      213: 21300010
+    second: womanMovement_05
+  - first:
+      213: 21300012
+    second: womanMovement_06
+  - first:
+      213: 21300014
+    second: womanMovement_07
+  - first:
+      213: 21300016
+    second: womanMovement_08
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.04}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: womanMovement_00
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 881
+        width: 194
+        height: 366
+      alignment: 9
+      pivot: {x: 0.46391753, y: 0.03312842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2288a562c041cc8fa2953213bdb309
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_01
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 881
+        width: 168
+        height: 366
+      alignment: 9
+      pivot: {x: 0.57142857, y: 0.03312842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cbcfbdfb614528ab78710f4b71849c
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_02
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 880
+        width: 198
+        height: 367
+      alignment: 9
+      pivot: {x: 0.47979798, y: 0.03303815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a635c707e494f7888867153db622021
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_03
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 458
+        width: 179
+        height: 371
+      alignment: 9
+      pivot: {x: 0.49162011, y: 0.03268194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbdec6853cc45ad8ecd5ede7d8e177f
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_04
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 458
+        width: 179
+        height: 371
+      alignment: 9
+      pivot: {x: 0.48603352, y: 0.03268194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879e8e5917034aadb08fc231defe183a
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_05
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 458
+        width: 184
+        height: 371
+      alignment: 9
+      pivot: {x: 0.52717391, y: 0.03268194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e768b5f8b1f84534ba2d2b7683617839
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_06
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 26
+        width: 304
+        height: 380
+      alignment: 9
+      pivot: {x: 0.41447368, y: 0.03190789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87201e845a124ab0a1522032296425b1
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_07
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 26
+        width: 264
+        height: 380
+      alignment: 9
+      pivot: {x: 0.48484848, y: 0.03190789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6811e8d566948f88989568af02a50b6
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: womanMovement_08
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 26
+        width: 261
+        height: 380
+      alignment: 9
+      pivot: {x: 0.50574713, y: 0.03190789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2170b8c1574dc0ae646fecfaceb402
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 2ae543582a6249578f7ed5a0c900a07d
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      womanMovement_00: 21300000
+      womanMovement_01: 21300002
+      womanMovement_02: 21300004
+      womanMovement_03: 21300006
+      womanMovement_04: 21300008
+      womanMovement_05: 21300010
+      womanMovement_06: 21300012
+      womanMovement_07: 21300014
+      womanMovement_08: 21300016
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -348,7 +348,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Retry  [R]'
+  m_text: 'Retry  [R / Space]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ea6a16c3f94d1914b91be31d85cf6c52, type: 2}
   m_sharedMaterial: {fileID: 6208158209063545132, guid: ea6a16c3f94d1914b91be31d85cf6c52, type: 2}

@@ -12,6 +12,7 @@ public sealed class GameAudio : MonoBehaviour
     [SerializeField] private AudioClip endingMusic;
     [SerializeField] private AudioClip menuClick;
     [SerializeField] private AudioClip platePress;
+    [SerializeField] private AudioClip openDoor;
     [SerializeField] private AudioClip maleDeath;
     [SerializeField] private AudioClip femaleDeath;
 
@@ -69,6 +70,12 @@ public sealed class GameAudio : MonoBehaviour
             instance.effects.PlayOneShot(instance.platePress);
     }
 
+    public static void PlayExitGateOpen()
+    {
+        if (instance != null && instance.openDoor != null)
+            instance.effects.PlayOneShot(instance.openDoor);
+    }
+
     public static void PlayDeath(bool female)
     {
         if (instance == null)
@@ -99,7 +106,7 @@ public sealed class GameAudio : MonoBehaviour
 
     private void ApplyVolumes()
     {
-        music.volume = musicVolume * (isMenu ? GameSettings.MenuMusicVolume : 1f);
+        music.volume = musicVolume * (isMenu ? GameSettings.MenuMusicVolume : GameSettings.GameplayMusicVolume);
         effects.volume = effectsVolume * GameSettings.SoundEffectsVolume;
     }
 

@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: c796225ed82845ba84651db6993d21dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: manMovement_00
+  - first:
+      213: 21300002
+    second: manMovement_01
+  - first:
+      213: 21300004
+    second: manMovement_02
+  - first:
+      213: 21300006
+    second: manMovement_03
+  - first:
+      213: 21300008
+    second: manMovement_04
+  - first:
+      213: 21300010
+    second: manMovement_05
+  - first:
+      213: 21300012
+    second: manMovement_06
+  - first:
+      213: 21300014
+    second: manMovement_07
+  - first:
+      213: 21300016
+    second: manMovement_08
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.04}
+  spritePixelsToUnits: 26
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: manMovement_00
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 849
+        width: 196
+        height: 389
+      alignment: 9
+      pivot: {x: 0.46428571, y: 0.03179949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72875cb5d1994e31bd885fb7e78b994b
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_01
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 849
+        width: 172
+        height: 389
+      alignment: 9
+      pivot: {x: 0.52906977, y: 0.03179949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22255edb4194d748ca2b22206404c84
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_02
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 849
+        width: 193
+        height: 389
+      alignment: 9
+      pivot: {x: 0.51295337, y: 0.03179949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d25fd0f801f41df8c4d0ca1dbc2c9f4
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_03
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 429
+        width: 181
+        height: 397
+      alignment: 9
+      pivot: {x: 0.46408840, y: 0.03115869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3602639bfc9c42ffa5c3a0a160a88a35
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_04
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 429
+        width: 166
+        height: 397
+      alignment: 9
+      pivot: {x: 0.47590361, y: 0.03115869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26bd4e1ada854e418911a43fb0c6284f
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_05
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 429
+        width: 169
+        height: 397
+      alignment: 9
+      pivot: {x: 0.49112426, y: 0.03115869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6feab1a07fe24fe1accf3f9afd48f3f0
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_06
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 23
+        width: 318
+        height: 371
+      alignment: 9
+      pivot: {x: 0.38993711, y: 0.03334232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8d9f4d5bc14bb6a2c1609292fc6fe8
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_07
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 23
+        width: 235
+        height: 371
+      alignment: 9
+      pivot: {x: 0.48936170, y: 0.03334232}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccee2a371c22482a92796c016f64715a
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: manMovement_08
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 23
+        width: 254
+        height: 373
+      alignment: 9
+      pivot: {x: 0.49606299, y: 0.03316354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8cb91cd52d9425ab3a8024b5972b184
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 762f00f3e5ef4a80be2839e4c077d203
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      manMovement_00: 21300000
+      manMovement_01: 21300002
+      manMovement_02: 21300004
+      manMovement_03: 21300006
+      manMovement_04: 21300008
+      manMovement_05: 21300010
+      manMovement_06: 21300012
+      manMovement_07: 21300014
+      manMovement_08: 21300016
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
