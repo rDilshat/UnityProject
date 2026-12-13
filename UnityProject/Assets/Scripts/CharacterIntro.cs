@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 internal sealed class CharacterIntro : MonoBehaviour
@@ -167,7 +168,12 @@ internal sealed class CharacterIntro : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (nextButton.interactable && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
+        if (!nextButton.interactable)
+            return;
+
+        if (Keyboard.current?.spaceKey.wasPressedThisFrame == true)
+            Advance();
+        else if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
             nextButton.Select();
     }
 

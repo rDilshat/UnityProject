@@ -4,9 +4,9 @@ using UnityEngine;
 [Serializable]
 internal sealed class TrialProgress
 {
-    private const string SaveKey = "FiveTrials.Progress";
-    private const string LegacyHeroKey = "SelectedCharacter";
-    private const string LegacyLevelKey = "CurrentLevel";
+    internal const string SaveKey = "FiveTrials.Progress";
+    internal const string LegacyHeroKey = "SelectedCharacter";
+    internal const string LegacyLevelKey = "CurrentLevel";
 
     [Serializable]
     internal sealed class Room
@@ -16,6 +16,7 @@ internal sealed class TrialProgress
         public bool completed;
         public bool alternateSpikes;
         public bool detourOpen;
+        public int exitTurnsLeft;
     }
 
     public string hero;

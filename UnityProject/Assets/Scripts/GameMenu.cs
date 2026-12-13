@@ -116,8 +116,32 @@ public sealed class GameMenu : MonoBehaviour
     private void LateUpdate()
     {
         EventSystem events = EventSystem.current;
-        if (events != null && events.currentSelectedGameObject == null)
-            events.SetSelectedGameObject(settingsPanel.gameObject.activeSelf ? SettingsDefaultSlider.gameObject : resumeButton.gameObject);
+        if (events == null)
+            return;
+
+        bool showingSettings = settingsPanel.gameObject.activeSelf;
+        if (events.currentSelectedGameObject == null)
+            events.SetSelectedGameObject(showingSettings ? SettingsDefaultSlider.gameObject : resumeButton.gameObject);
+
+        if (BackPressed || Keyboard.current?.spaceKey.wasPressedThisFrame != true)
+            return;
+
+        SubmitFocusedButton(showingSettings ? settingsPanel : pausePanel);
+    }
+
+    internal static void SubmitFocusedButton(Transform panel, Button defaultButton = null)
+    {
+        EventSystem events = EventSystem.current;
+        if (events == null)
+            return;
+
+        GameObject selected = events.currentSelectedGameObject;
+        if (selected == null || !selected.activeInHierarchy)
+            defaultButton?.Select();
+
+        selected = events.currentSelectedGameObject;
+        if (selected != null && selected.transform.IsChildOf(panel) && selected.TryGetComponent(out Button button))
+            button.OnSubmit(new BaseEventData(events));
     }
 
     private void PrepareSettings(string selectedSkin, Action<string> onSkinChanged)

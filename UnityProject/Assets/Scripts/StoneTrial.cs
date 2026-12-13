@@ -10,6 +10,8 @@ using UnityEngine.UI;
 
 public sealed class StoneTrial : MonoBehaviour
 {
+    private enum Facing { Side, Back, Front }
+
     [Serializable]
     private sealed class Stone
     {
@@ -32,6 +34,7 @@ public sealed class StoneTrial : MonoBehaviour
         public Vector2Int cell;
         public SpriteRenderer renderer;
         public bool raisedOnAlternateTurn;
+        public bool reversedCircuit;
     }
 
     [Serializable]
@@ -42,6 +45,7 @@ public sealed class StoneTrial : MonoBehaviour
         public Vector2Int gateCell;
         public SpriteRenderer gate;
         public bool gateRequiresWeight;
+        public bool switchesSpikeCircuits;
     }
 
     [Header("Room grid")]
@@ -52,6 +56,9 @@ public sealed class StoneTrial : MonoBehaviour
     [SerializeField] private Vector2Int[] blockedCells = Array.Empty<Vector2Int>();
     [SerializeField] private Stone[] stones;
     [SerializeField] private PressurePlate[] plates;
+    [SerializeField] private int exitGateTurns;
+    [SerializeField] private SpriteRenderer[] exitTurnLights = Array.Empty<SpriteRenderer>();
+    [SerializeField] private string roomHint;
 
     [Header("Spike traps")]
     [SerializeField] private SpikeTile[] spikes = Array.Empty<SpikeTile>();
@@ -74,6 +81,7 @@ public sealed class StoneTrial : MonoBehaviour
     [SerializeField] private Camera roomCamera;
     [SerializeField] private float minimumCameraSize = 4.85f;
     [SerializeField] private float minimumCameraHalfWidth = 5.85f;
+    [SerializeField] private RectTransform roomHeaderDivider;
     [SerializeField] private TMP_Text objective;
     [SerializeField] private GameObject completionPanel;
     [SerializeField] private Button replayButton;
@@ -99,18 +107,27 @@ public sealed class StoneTrial : MonoBehaviour
     private bool detourOpen;
     private bool waitingForTurn;
     private bool gateIsOpen;
+    private bool exitPlatesCovered;
+    private int exitTurnsLeft;
     private bool completed;
+    private int completionReadyFrame = int.MaxValue;
     private bool changingScene;
     private TrialProgress progress;
     private TrialFailureScreen failureScreen;
     private GameMenu gameMenu;
+    private Sprite[] frontWalkFrames;
+    private Sprite[] directionalPoses;
+    private Vector2Int facingDirection = Vector2Int.down;
+    private bool pushingStone;
 
     private bool HasDetour => detour?.gate != null;
     private bool GateRequiresWeight => HasDetour && detour.gateRequiresWeight;
-    private bool SpikesSuppressed => HasDetour && FindStone(detour.spikeControl.cell) != null;
+    private bool SpikeControlPressed => detour?.spikeControl?.renderer != null && FindStone(detour.spikeControl.cell) != null;
+    private bool SwitchesSpikeCircuits => HasDetour && detour.switchesSpikeCircuits;
+    private bool CyclesSpikes => !HasDetour || SwitchesSpikeCircuits || detour.spikeControl?.renderer == null;
     private string Hero => progress?.hero ?? GameSettings.Skin;
     private bool IsFemaleHero => Hero == "female";
-    private bool IsFinalTrial => gameObject.scene.name == "Level05";
+    private bool IsFinalTrial => gameObject.scene.name == "Level10";
 
     private void Awake()
     {
@@ -126,9 +143,23 @@ public sealed class StoneTrial : MonoBehaviour
         if (TrialProgress.TryLoad(out TrialProgress saved) && saved.level == gameObject.scene.name)
             progress = saved;
 
-        player.sprite = IsFemaleHero ? femaleSprite : maleSprite;
+        LoadPlayerSprites();
         if (!TryRestoreRoom(progress?.room))
             RestartRoom();
+    }
+
+    private void LoadPlayerSprites()
+    {
+        string hero = IsFemaleHero ? "woman" : "man";
+        frontWalkFrames = LoadSprites($"TheFiveTrials/{hero}Walk");
+        directionalPoses = LoadSprites($"TheFiveTrials/{hero}Movement");
+    }
+
+    private static Sprite[] LoadSprites(string path)
+    {
+        Sprite[] frames = Resources.LoadAll<Sprite>(path);
+        Array.Sort(frames, (first, second) => StringComparer.Ordinal.Compare(first.name, second.name));
+        return frames;
     }
 
     private void OnEnable()
@@ -152,10 +183,10 @@ public sealed class StoneTrial : MonoBehaviour
 
     private void Update()
     {
+        FrameRoom();
         if (changingScene || (completed && IsFinalTrial))
             return;
 
-        roomCamera.orthographicSize = Mathf.Max(minimumCameraSize, minimumCameraHalfWidth / roomCamera.aspect);
         Keyboard keyboard = Keyboard.current;
         if (GameMenu.BackPressed)
         {
@@ -176,7 +207,8 @@ public sealed class StoneTrial : MonoBehaviour
         if (gameMenu != null && gameMenu.BlocksGameplay)
             return;
 
-        if (keyboard?.rKey.wasPressedThisFrame == true)
+        if (keyboard?.rKey.wasPressedThisFrame == true ||
+            (failureScreen != null && failureScreen.IsVisible && keyboard?.spaceKey.wasPressedThisFrame == true))
         {
             RestartRoom();
             return;
@@ -192,7 +224,7 @@ public sealed class StoneTrial : MonoBehaviour
 
         if (!completed && failureScreenAt == 0)
         {
-            if (spikes.Length > 0 && !HasDetour && (keyboard?.spaceKey.wasPressedThisFrame == true ||
+            if ((exitGateTurns > 0 || (spikes.Length > 0 && CyclesSpikes)) && (keyboard?.spaceKey.wasPressedThisFrame == true ||
                 Gamepad.current?.buttonSouth.wasPressedThisFrame == true))
                 waitingForTurn = true;
 
@@ -200,13 +232,94 @@ public sealed class StoneTrial : MonoBehaviour
         }
 
         float travel = TravelSpeed * Time.deltaTime;
-        player.transform.position = Vector3.MoveTowards(player.transform.position, PlayerPosition(playerCell), travel);
+        MovePlayer(travel);
         foreach (Stone stone in stones)
         {
             Transform visual = stone.renderer.transform;
             visual.position = Vector3.MoveTowards(visual.position, At(stone.cell), travel);
         }
         UpdateDetourShadow();
+    }
+
+    private void LateUpdate()
+    {
+        if (changingScene || !completionPanel.activeInHierarchy || Time.frameCount <= completionReadyFrame ||
+            (gameMenu != null && gameMenu.BlocksGameplay) || GameMenu.BackPressed ||
+            Keyboard.current?.spaceKey.wasPressedThisFrame != true)
+            return;
+
+        Button defaultButton = nextTrialButton != null && nextTrialButton.isActiveAndEnabled ? nextTrialButton : replayButton;
+        GameMenu.SubmitFocusedButton(completionPanel.transform, defaultButton);
+    }
+
+    private void MovePlayer(float travel)
+    {
+        Vector3 position = player.transform.position;
+        Vector3 destination = PlayerPosition(playerCell);
+        Vector3 nextPosition = Vector3.MoveTowards(position, destination, travel);
+        player.transform.position = nextPosition;
+
+        // Each accepted move covers one world unit. Sample from the start of this frame.
+        float stepProgress = Mathf.Clamp01(1f - Vector3.Distance(position, destination));
+        SetPlayerPose(position != nextPosition, stepProgress);
+    }
+
+    private void SetPlayerPose(bool moving, float stepProgress = 0f)
+    {
+        const int posesPerRow = 3;
+        Facing facing = facingDirection.x != 0 ? Facing.Side : facingDirection.y > 0 ? Facing.Back : Facing.Front;
+        player.flipX = facingDirection.x < 0;
+
+        // The first two rows contain walk/idle poses. The third row contains one push pose per facing.
+        if (directionalPoses.Length == 9)
+        {
+            if (moving && pushingStone)
+            {
+                player.sprite = directionalPoses[2 * posesPerRow + (int)facing];
+                return;
+            }
+
+            if (facing != Facing.Front)
+            {
+                int column = moving ? Mathf.Min((int)(stepProgress * posesPerRow), posesPerRow - 1) : 1;
+                player.sprite = directionalPoses[(int)facing * posesPerRow + column];
+                return;
+            }
+        }
+
+        if (moving && frontWalkFrames.Length > 0)
+        {
+            int frame = Mathf.Min((int)(stepProgress * frontWalkFrames.Length), frontWalkFrames.Length - 1);
+            player.sprite = frontWalkFrames[frame];
+        }
+        else
+        {
+            player.sprite = IsFemaleHero ? femaleSprite : maleSprite;
+        }
+    }
+
+    private void FrameRoom()
+    {
+        float size = Mathf.Max(minimumCameraSize, minimumCameraHalfWidth / roomCamera.aspect);
+        if (roomHeaderDivider != null)
+        {
+            RectTransform footer = objective.rectTransform;
+            float headerBottom = roomHeaderDivider.TransformPoint(0, roomHeaderDivider.rect.yMin, 0).y;
+            float footerTop = footer.TransformPoint(0, footer.rect.yMax, 0).y;
+            const float margin = .02f;
+            float top = Mathf.Clamp(headerBottom / Screen.height - margin, .68f, 1f);
+            float bottom = Mathf.Clamp(footerTop / Screen.height + margin, 0f, .32f);
+
+            float roomTop = exitCell.y + .95f;
+            float roomBottom = minimumCell.y - 1.55f;
+            size = Mathf.Max(size, (roomTop - roomBottom) / (2f * (top - bottom)));
+            float center = (roomTop + roomBottom) * .5f - (top + bottom - 1f) * size;
+            Transform view = roomCamera.transform;
+            Vector3 position = view.position;
+            position.y = center;
+            view.position = position;
+        }
+        roomCamera.orthographicSize = size;
     }
 
     public void RestartRoom()
@@ -232,6 +345,8 @@ public sealed class StoneTrial : MonoBehaviour
         failureScreen?.Hide();
         alternateSpikes = false;
         detourOpen = false;
+        exitPlatesCovered = false;
+        exitTurnsLeft = 0;
         waitingForTurn = false;
         if (spikes.Length > 0)
             player.color = Color.white;
@@ -279,12 +394,13 @@ public sealed class StoneTrial : MonoBehaviour
 
     private void ChangeSkin(string skin)
     {
-        player.sprite = skin == "female" ? femaleSprite : maleSprite;
         if (progress != null)
         {
             progress.hero = skin;
             progress.Save();
         }
+        LoadPlayerSprites();
+        SetPlayerPose(false);
     }
 
     private bool CanStartNextTrial() =>
@@ -322,7 +438,7 @@ public sealed class StoneTrial : MonoBehaviour
             waitingForTurn = false;
             bufferedDirection = Vector2Int.zero;
             nextStepTime = Time.time + StepInterval;
-            AdvanceSpikes();
+            FinishTurn();
             return;
         }
 
@@ -346,7 +462,9 @@ public sealed class StoneTrial : MonoBehaviour
         if (nextCell == exitCell && gateIsOpen)
         {
             playerCell = nextCell;
-            AdvanceSpikes();
+            facingDirection = direction;
+            pushingStone = false;
+            UpdatePlayerSorting();
             ShowCompletion();
             return;
         }
@@ -365,12 +483,21 @@ public sealed class StoneTrial : MonoBehaviour
         }
 
         playerCell = nextCell;
+        facingDirection = direction;
+        pushingStone = stone != null;
         if (HasDetour && !GateRequiresWeight && !detourOpen && playerCell == detour.switchPlate.cell)
         {
             detourOpen = true;
             GameAudio.PlayPlatePress();
         }
-        UpdateRoomState(playSounds: stone != null);
+        FinishTurn(playSounds: stone != null);
+    }
+
+    private void FinishTurn(bool playSounds = false)
+    {
+        if (exitTurnsLeft > 0)
+            exitTurnsLeft--;
+        UpdateRoomState(playSounds);
         AdvanceSpikes();
     }
 
@@ -379,10 +506,10 @@ public sealed class StoneTrial : MonoBehaviour
         if (spikes.Length == 0)
             return;
 
-        if (!HasDetour)
+        if (CyclesSpikes)
             alternateSpikes = !alternateSpikes;
         UpdateSpikeVisuals();
-        if (!IsSpikeRaised(playerCell, alternateSpikes, SpikesSuppressed))
+        if (!IsSpikeRaised(playerCell, alternateSpikes, SpikeControlPressed))
             return;
 
         player.color = new Color32(255, 121, 109, 255);
@@ -395,24 +522,29 @@ public sealed class StoneTrial : MonoBehaviour
         GameAudio.PlayDeath(IsFemaleHero);
     }
 
-    private bool IsSpikeRaised(Vector2Int cell, bool alternateTurn, bool suppressed)
+    private bool IsSpikeRaised(Vector2Int cell, bool alternateTurn, bool controlPressed)
     {
         foreach (SpikeTile spike in spikes)
         {
-            if (spike.cell == cell && SpikeIsRaised(spike, alternateTurn, suppressed))
+            if (spike.cell == cell && SpikeIsRaised(spike, alternateTurn, controlPressed))
                 return true;
         }
         return false;
     }
 
-    private bool SpikeIsRaised(SpikeTile spike, bool alternateTurn, bool suppressed) =>
-        HasDetour ? !suppressed : spike.raisedOnAlternateTurn == alternateTurn;
+    private bool SpikeIsRaised(SpikeTile spike, bool alternateTurn, bool controlPressed)
+    {
+        if (!CyclesSpikes)
+            return !controlPressed;
+        return (SwitchesSpikeCircuits && spike.reversedCircuit != controlPressed) ||
+            spike.raisedOnAlternateTurn == alternateTurn;
+    }
 
     private void UpdateSpikeVisuals()
     {
-        bool suppressed = SpikesSuppressed;
+        bool controlPressed = SpikeControlPressed;
         foreach (SpikeTile spike in spikes)
-            spike.renderer.sprite = SpikeIsRaised(spike, alternateSpikes, suppressed) ? raisedSpikes : loweredSpikes;
+            spike.renderer.sprite = SpikeIsRaised(spike, alternateSpikes, controlPressed) ? raisedSpikes : loweredSpikes;
     }
 
     private void OnApplicationPause(bool paused)
@@ -445,7 +577,8 @@ public sealed class StoneTrial : MonoBehaviour
             stones = stoneCells,
             completed = completed,
             alternateSpikes = alternateSpikes,
-            detourOpen = detourOpen
+            detourOpen = detourOpen,
+            exitTurnsLeft = exitTurnsLeft
         };
         progress.Save();
     }
@@ -466,20 +599,23 @@ public sealed class StoneTrial : MonoBehaviour
                 return false;
         }
 
+        bool platesCovered = plates.Length > 0;
+        foreach (PressurePlate plate in plates)
+            platesCovered &= occupied.Contains(plate.cell);
+
+        if (room.exitTurnsLeft < 0 || room.exitTurnsLeft > exitGateTurns || (room.exitTurnsLeft > 0 && !platesCovered))
+            return false;
+
         if (room.completed)
         {
-            if (room.player != exitCell || plates.Length == 0 ||
+            if (room.player != exitCell || !platesCovered || (exitGateTurns > 0 && room.exitTurnsLeft == 0) ||
                 (HasDetour && !GateRequiresWeight && !restoredDetour))
                 return false;
 
-            foreach (PressurePlate plate in plates)
-            {
-                if (!occupied.Contains(plate.cell))
-                    return false;
-            }
         }
         else if (!InsideRoom(room.player, restoredDetour) || occupied.Contains(room.player) ||
-            IsSpikeRaised(room.player, room.alternateSpikes, HasDetour && occupied.Contains(detour.spikeControl.cell)))
+            IsSpikeRaised(room.player, room.alternateSpikes,
+                detour?.spikeControl?.renderer != null && occupied.Contains(detour.spikeControl.cell)))
         {
             return false;
         }
@@ -487,6 +623,8 @@ public sealed class StoneTrial : MonoBehaviour
         playerCell = room.player;
         alternateSpikes = room.alternateSpikes;
         detourOpen = restoredDetour;
+        exitPlatesCovered = platesCovered;
+        exitTurnsLeft = room.exitTurnsLeft;
         for (int i = 0; i < stones.Length; i++)
             stones[i].cell = room.stones[i];
         SnapRoomVisuals();
@@ -498,6 +636,9 @@ public sealed class StoneTrial : MonoBehaviour
     private void SnapRoomVisuals()
     {
         player.transform.position = PlayerPosition(playerCell);
+        facingDirection = Vector2Int.down;
+        pushingStone = false;
+        SetPlayerPose(false);
         foreach (Stone stone in stones)
             stone.renderer.transform.position = At(stone.cell);
         UpdateDetourShadow();
@@ -541,7 +682,7 @@ public sealed class StoneTrial : MonoBehaviour
         }
 
         completionPanel.SetActive(true);
-        EventSystem.current?.SetSelectedGameObject(firstButton.gameObject);
+        FocusCompletionButton(firstButton);
     }
 
     private IEnumerator RevealResults(Button firstButton, GameObject previousPanel)
@@ -563,7 +704,13 @@ public sealed class StoneTrial : MonoBehaviour
         panel.interactable = true;
         if (previousPanel != null)
             Destroy(previousPanel);
-        EventSystem.current?.SetSelectedGameObject(firstButton.gameObject);
+        FocusCompletionButton(firstButton);
+    }
+
+    private void FocusCompletionButton(Button button)
+    {
+        completionReadyFrame = Time.frameCount;
+        EventSystem.current?.SetSelectedGameObject(button.gameObject);
     }
 
     private Stone FindStone(Vector2Int cell)
@@ -609,6 +756,16 @@ public sealed class StoneTrial : MonoBehaviour
 
     private static Vector3 At(Vector2Int cell) => new Vector3(cell.x, cell.y, 0);
 
+    private void UpdatePlayerSorting()
+    {
+        int order = 24 - playerCell.y * 2;
+        if (playerCell.x == exitCell.x && playerCell.y >= exitCell.y - 1)
+            order = Mathf.Max(order, gate.sortingOrder + 1);
+        if (HasDetour && playerCell == detour.gateCell)
+            order = Mathf.Max(order, detour.gate.sortingOrder + 1);
+        player.sortingOrder = order;
+    }
+
     private void UpdateRoomState(bool playSounds = false)
     {
         int pressed = 0;
@@ -625,34 +782,54 @@ public sealed class StoneTrial : MonoBehaviour
         if (playSounds && newlyPressed)
             GameAudio.PlayPlatePress();
 
+        bool allCovered = plates.Length > 0 && pressed == plates.Length;
+        if (exitGateTurns > 0)
+        {
+            if (!allCovered)
+                exitTurnsLeft = 0;
+            else if (!exitPlatesCovered)
+                exitTurnsLeft = exitGateTurns;
+        }
+        exitPlatesCovered = allCovered;
+
         bool gateWasOpen = gateIsOpen;
-        gateIsOpen = plates.Length > 0 && pressed == plates.Length;
+        gateIsOpen = allCovered && (exitGateTurns == 0 || exitTurnsLeft > 0);
         gate.sprite = gateIsOpen ? openGate : closedGate;
+        for (int i = 0; i < exitTurnLights.Length; i++)
+            exitTurnLights[i].color = i < exitTurnsLeft ? new Color32(255, 210, 118, 255) : new Color32(79, 64, 84, 255);
         if (playSounds && gateIsOpen && !gateWasOpen)
             GameAudio.PlayExitGateOpen();
 
         if (HasDetour)
         {
-            bool suppressed = SpikesSuppressed;
+            bool controlPressed = SpikeControlPressed;
+            SpriteRenderer control = detour.spikeControl?.renderer;
             bool wasOpen = detourOpen;
             if (GateRequiresWeight)
                 detourOpen = FindStone(detour.switchPlate.cell) != null;
 
             if (playSounds && ((!wasOpen && detourOpen) ||
-                (suppressed && detour.spikeControl.renderer.sprite != activePlate)))
+                (controlPressed && control.sprite != activePlate)))
                 GameAudio.PlayPlatePress();
 
-            detour.spikeControl.renderer.sprite = suppressed ? activePlate : inactivePlate;
+            if (control != null)
+                control.sprite = controlPressed ? activePlate : inactivePlate;
             detour.switchPlate.renderer.sprite = detourOpen ? activePlate : inactivePlate;
             detour.gate.sprite = detourOpen ? openGate : closedGate;
         }
 
-        if (gateIsOpen)
+        if (exitGateTurns > 0 && gateIsOpen)
+            objective.text = $"Gate open. Steps left: {exitTurnsLeft}/{exitGateTurns}";
+        else if (exitGateTurns > 0 && exitPlatesCovered)
+            objective.text = "Gate closed. Lift the stone off the plate to reset it.";
+        else if (gateIsOpen)
             objective.text = "Gate open. Reach the exit.";
+        else if (!string.IsNullOrEmpty(roomHint))
+            objective.text = roomHint;
         else if (GateRequiresWeight)
             objective.text = $"Blue: spikes    Amber: gate    Exit plates: {pressed}/{plates.Length}";
         else if (HasDetour)
-            objective.text = detourOpen ? "Bring the stone around to the exit plate." : SpikesSuppressed
+            objective.text = detourOpen ? "Bring the stone around to the exit plate." : SpikeControlPressed
                 ? "Spikes down. Find the switch across the hall." : "Hold down the blue plate to retract the spikes.";
         else if (spikes.Length > 0 && plates.Length > 0 && playerCell.y < plates[0].cell.y)
             objective.text = "Raised spikes retract on your next move.";
@@ -661,7 +838,7 @@ public sealed class StoneTrial : MonoBehaviour
         else
             objective.text = $"Cover both plates. {pressed}/{plates.Length}";
         objective.color = gateIsOpen ? new Color32(255, 178, 117, 255) : new Color32(231, 205, 194, 255);
-        player.sortingOrder = 24 - playerCell.y * 2;
+        UpdatePlayerSorting();
         foreach (Stone stone in stones)
             stone.renderer.sortingOrder = 25 - stone.cell.y * 2;
     }
